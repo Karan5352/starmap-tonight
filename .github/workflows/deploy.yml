@@ -37,7 +37,12 @@ jobs:
         run: npm run build
 
       - name: Configure Pages
+        # `enablement: true` makes the action turn Pages on for the repo
+        # (with GitHub Actions as the source) the first time it runs, so
+        # we don't need to flip the Settings → Pages switch manually.
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
