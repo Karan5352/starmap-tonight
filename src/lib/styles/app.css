@@ -1,0 +1,200 @@
+/*
+ * StarMap Tonight — base styles.
+ * Two typefaces only (Spectral for prose, JetBrains Mono for readouts) and a
+ * narrow palette of named tokens. Everything else composes from these.
+ */
+
+:root {
+	--ink-deep: #0a0d12;
+	--ink: #11151c;
+	--ink-soft: #181d26;
+	--ink-elev: #1f2531;
+
+	--bone: #e6e2d6;
+	--bone-dim: #a39d8d;
+	--bone-faint: #6c6759;
+
+	--rule: #2a313d;
+	--rule-strong: #3a4250;
+
+	--ember: #c97a3f;
+	--ember-soft: #8c5a32;
+	--cyan: #6fb6c5;
+	--rose: #b56576;
+	--moss: #7ea05a;
+
+	--serif: 'Spectral', 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
+	--mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+	--hair: 1px;
+	--gutter: clamp(1rem, 2.4vw, 1.75rem);
+	--max: 1240px;
+
+	font-family: var(--serif);
+	font-feature-settings: 'kern', 'liga', 'onum';
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	background: var(--ink-deep);
+	color: var(--bone);
+	font-size: 16.5px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+body {
+	min-height: 100svh;
+	background:
+		radial-gradient(1200px 700px at 80% -10%, #161c27 0%, transparent 60%),
+		radial-gradient(900px 600px at -10% 110%, #14191f 0%, transparent 55%),
+		var(--ink-deep);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	margin: 0;
+}
+
+h1 {
+	font-size: clamp(2.4rem, 5vw, 4rem);
+	line-height: 1.02;
+	font-weight: 300;
+}
+
+h2 {
+	font-size: 1.35rem;
+	font-weight: 500;
+}
+
+h3 {
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--bone-dim);
+	font-family: var(--mono);
+}
+
+p {
+	margin: 0;
+	max-width: 64ch;
+}
+
+a {
+	color: var(--bone);
+	text-decoration-color: var(--rule-strong);
+	text-underline-offset: 3px;
+	transition: text-decoration-color 0.15s ease;
+}
+a:hover {
+	text-decoration-color: var(--ember);
+}
+
+.mono {
+	font-family: var(--mono);
+	font-feature-settings: 'tnum', 'zero';
+	font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.tnum {
+	font-variant-numeric: tabular-nums;
+}
+
+.dim {
+	color: var(--bone-dim);
+}
+
+.faint {
+	color: var(--bone-faint);
+}
+
+.rule {
+	border: 0;
+	border-top: var(--hair) solid var(--rule);
+	margin: 0;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: var(--hair) solid var(--rule);
+	padding: 0.5rem 0.9rem;
+	border-radius: 2px;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+button:hover {
+	border-color: var(--bone-dim);
+}
+button:focus-visible {
+	outline: var(--hair) solid var(--ember);
+	outline-offset: 2px;
+}
+
+input,
+select {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-bottom: var(--hair) solid var(--rule);
+	padding: 0.4rem 0.2rem;
+	min-width: 0;
+}
+input:focus {
+	outline: none;
+	border-bottom-color: var(--ember);
+}
+
+::selection {
+	background: var(--ember);
+	color: var(--ink-deep);
+}
+
+/* Layout primitives, kept intentionally small. */
+.page {
+	max-width: var(--max);
+	margin: 0 auto;
+	padding: clamp(1.2rem, 3vw, 2.2rem) var(--gutter) 4rem;
+}
+
+.panel {
+	border: var(--hair) solid var(--rule);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent);
+	padding: 1.1rem 1.2rem;
+	border-radius: 3px;
+}
+
+.kicker {
+	font-family: var(--mono);
+	font-size: 0.72rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--bone-faint);
+}
+
+.reading {
+	font-family: var(--mono);
+	font-variant-numeric: tabular-nums;
+	font-size: 0.92rem;
+	color: var(--bone-dim);
+}
+
+.reading > b {
+	color: var(--bone);
+	font-weight: 500;
+}
