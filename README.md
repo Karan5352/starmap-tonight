@@ -130,9 +130,17 @@ npm run build
 npm run preview
 ```
 
-The project uses `@sveltejs/adapter-auto`, so it'll pick the right
-adapter for whatever host you deploy to (Vercel, Netlify, Cloudflare
-Pages, etc.).
+## Deploying
+
+The whole app is client-side once it hydrates — there's no per-user
+server data to fetch — so it's wired up for static export via
+`@sveltejs/adapter-static`. `npm run build` writes a self-contained
+`build/` directory you can drop on any static host.
+
+A GitHub Actions workflow at `.github/workflows/deploy.yml` builds the
+site and publishes it to GitHub Pages on every push to `main`. The
+included `static/CNAME` claims `starmap.tandra.dev`; change it (and the
+DNS) to point at your own subdomain.
 
 ## Project layout
 
